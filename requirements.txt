@@ -1,0 +1,10 @@
+polars>=1.0
+pyarrow
+numpy
+pandas
+py7zr
+holidays>=0.40
+statsmodels
+scikit-learn
+lightgbm>=4.0
+matplotlib
