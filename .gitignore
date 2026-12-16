@@ -5,3 +5,7 @@ DATOS_BLABLACAR.7z
 DATOS_BLABLACAR.txt
 .ipynb_checkpoints/
 __pycache__/
+# system files
+.DS_Store
+~$*
+Thumbs.db
