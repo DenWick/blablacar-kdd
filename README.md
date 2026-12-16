@@ -1,44 +1,37 @@
-# Forecasting BlaBlaCar demand and recommending where drivers should publish
+# BlaBlaCar demand forecasting — Data Mining project
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DenWick/blablacar-kdd/blob/main/notebooks/BlaBlaCar_KDD_final.ipynb)
-
-Data mining course project (ESI UCLM). Full KDD process on two years of BlaBlaCar activity in Spain
-(11.3 million daily origin–destination records, Nov 2017 – Oct 2019).
+Forecasting route-level carpooling demand in Spain (Nov 2017 – Oct 2019) and recommending where drivers are needed, following the KDD process.
 
 **Authors:** Andrea Cocurullo, Leonardo Dalla Mura, George Hulubina, Ionescu-Telibasa Denis-Alexandru, Orhan Kaya
 
-## What the project does
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DenWick/blablacar-kdd/blob/main/notebooks/BlaBlaCar_final.ipynb)
 
-| Objective | Method |
-| --- | --- |
-| O1 · Forecast confirmed seats per route and day, 14 days ahead | LightGBM (Tweedie) vs naive baselines |
-| O2 · Probability that a route-day gets at least one passenger | LightGBM classifier |
-| O3 · Recommend where and when drivers should publish | Expected-occupancy ranking, backtested |
-| O4 · Estimate demand on routes with little or no history | Gravity model vs LightGBM on route attributes |
-| O5 · Detect days of abnormal demand | Robust residual analysis |
+Repository: https://github.com/DenWick/blablacar-kdd
 
-## Repository layout
-
-```
-notebooks/BlaBlaCar_KDD_final.ipynb   final notebook: selection → preprocessing → transformation → EDA → models → evaluation
-notebooks/BlaBlaCar_deliverable2.ipynb   deliverable 2 (data preparation and EDA only)
-figures/                              charts exported by the notebook (used in the report and slides)
-requirements.txt                      Python packages (Colab already has most of them)
-```
+## Contents
+| File | What it is |
+|---|---|
+| `notebooks/BlaBlaCar_final.ipynb` | Final notebook: the whole KDD process, from the raw file to models, evaluation and conclusions |
+| `notebooks/BlaBlaCar_deliverable2.ipynb` | Deliverable 2 notebook (data preparation and exploratory analysis) |
+| `figures/` | Figures produced by the final notebook (used in the presentation) |
+| `docs/` | Initial report (deliverable 1), progress report (deliverable 2), final presentation (`BlaBlaCar_presentation.pptx`) |
 
 ## How to run
+1. Open the notebook in Google Colab (badge above).
+2. Provide the raw file `DATOS_BLABLACAR.7z` (75 MB): upload it when the notebook asks, put it in `MyDrive/`, or set `RAW_7Z_URL` in the setup cell. The data is course material and is not published in this repository.
+3. *Runtime → Run all* (standard CPU runtime; about 15–25 minutes — a full local run takes about 11).
 
-1. Open the notebook in Colab with the badge above.
-2. Make the raw file available, in one of three ways:
-   - the notebook downloads it from this repository's release `v1.0` (`RAW_URL` in section 0.1), or
-   - put `DATOS_BLABLACAR.7z` in Google Drive at `MyDrive/BlaBlaCar/`, or
-   - upload it when the notebook asks.
-3. *Runtime → Run all* (about 10–20 minutes, ~8 GB of RAM).
+## Data mining methods (course algorithms)
+- **Unsupervised:** PCA, K-means (checked with K-medoids), hierarchical clustering (Ward link, plus single link to show chaining), DBSCAN, association rules (Apriori).
+- **Supervised:** decision trees and tree ensembles — Random Forest (bagging) and Gradient Boosting (boosting, LightGBM implementation).
 
-The raw data is course material and is not committed to the repository (see `.gitignore`).
+## Main results
+The data is split in time: **train** Nov 2017 – Apr 2019 (models learn), **validation** May – Jul 2019 (settings and model choice), **test** Aug – Oct 2019 (untouched, used once for the final scores). Each result below says which data it is measured on.
 
-## External data
+- **Route segments** (training period only, so they can be used as a feature without seeing the test): routes form a continuum between *Friday outbound* and *Sunday return* weekly profiles; K-means (k = 4, confirmed by K-medoids) gives the segments.
+- **Forecast 14 days ahead** for 5,365 core routes (test period Aug – Oct 2019), WAPE: naive **0.56**, decision tree **0.54**, Random Forest **0.51**, Gradient Boosting **0.46**.
+- **Probability of at least one booking** (test period Aug – Oct 2019): AUC **0.93** (Gradient Boosting).
+- **Routes without history** (20% of routes chosen at random and never seen in training): R² of log two-year demand from **0.14** (classic gravity model) to **≈0.79** (Gradient Boosting with network features).
 
-- [SoftLine GeoDB](https://github.com/softline-informatica/softlinegeodb): INE municipality codes, provinces, regions,
-  population and CNIG coordinates (downloaded by the notebook).
-- [holidays](https://pypi.org/project/holidays/): national and regional public holidays of Spain.
+## Data
+The BlaBlaCar data was provided for the course and contains only aggregated counts per route and day (no personal data). Enrichment: SoftLine GeoDB (INE / CNIG municipalities) and `python-holidays` (national and regional calendars).
