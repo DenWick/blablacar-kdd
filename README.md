@@ -2,7 +2,7 @@
 
 Forecasting route-level carpooling demand in Spain (Nov 2017 – Oct 2019) and recommending where drivers are needed, following the KDD process.
 
-**Authors:** Andrea Cocurullo, Leonardo Dalla Mura, George Hulubina, Ionescu-Telibasa Denis-Alexandru, Orhan Kaya
+**Authors:** Andrea Cocurullo, Denis-Alexandru Ionescu-Telibasa, George Hulubina, Orhan Kaya, Leonardo Dalla Mura
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DenWick/blablacar-kdd/blob/main/notebooks/BlaBlaCar_final.ipynb)
 
@@ -19,7 +19,7 @@ Forecasting route-level carpooling demand in Spain (Nov 2017 – Oct 2019) and r
 2. Provide the raw file `DATOS_BLABLACAR.7z` (75 MB): upload it when the notebook asks, put it in `MyDrive/`, or set `RAW_7Z_URL` in the setup cell. The data is course material and is not published in this repository.
 3. *Runtime → Run all* (standard CPU runtime; about 15–25 minutes — a full local run takes about 11).
 
-## Data mining methods (course algorithms)
+## Data mining methods
 - **Unsupervised:** PCA, K-means (checked with K-medoids), hierarchical clustering (Ward link, plus single link to show chaining), DBSCAN, association rules (Apriori).
 - **Supervised:** decision trees and tree ensembles — Random Forest (bagging) and Gradient Boosting (boosting, LightGBM implementation).
 
