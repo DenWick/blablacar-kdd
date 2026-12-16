@@ -6,8 +6,6 @@ Forecasting route-level carpooling demand in Spain (Nov 2017 – Oct 2019) and r
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DenWick/blablacar-kdd/blob/main/notebooks/BlaBlaCar_final.ipynb)
 
-Repository: https://github.com/DenWick/blablacar-kdd
-
 ## Contents
 | File | What it is |
 |---|---|
